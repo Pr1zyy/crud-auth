@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h1>Create new post</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Publish Post</button>
+        <a href="{% url 'post_list' %}" style="display:block; text-align:center; margin-top:1rem; color: #666; font-size: 0.9rem;">Cancel</a>
+    </form>
+</div>
+{% endblock %}
